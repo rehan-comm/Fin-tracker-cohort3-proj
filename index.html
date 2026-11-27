@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <title>Fin Tracker - Cohort 3</title>
+</head>
+
+<body>
+    <div id="main">
+        <nav>
+            <p class="name"></p>
+            <button><i class="ri-logout-box-r-line"></i> Logout</button>
+        </nav>
+        <aside>
+            <img src="logo.png" alt="Logo" class="logo">
+            <li><i class="ri-layout-grid-line"></i> Dashboard</li>
+            <li><i class="ri-settings-3-fill"></i> Settings</li>
+            <button class="open_add">+ Add Transaction</button>
+        </aside>
+        <div class="dashboard">
+            <h1>Financial Overview</h1>
+            <span>Real-time tracking application</span>
+            <div class="dashes">
+                <div class="dash">
+                    <i class="ri-bank-fill"></i>
+                    <p>Current Balance</p>
+                    <h2 class="white">$0.00</h2>
+                </div>
+                <div class="dash">
+                    <i class="ri-arrow-right-up-line green"></i>
+                    <p>Total Income</p>
+                    <h2 class="green">$0.00</h2>
+                </div>
+                <div class="dash">
+                    <i class="red-bg ri-arrow-right-down-line"></i>
+                    <p>Total Expense</p>
+                    <h2 class="red">$0.00</h2>
+                </div>
+                <div class="dash">
+                    <i class="ri-bank-fill"></i>
+                    <p>Total Transactions</p>
+                    <h2 class="white">0</h2>
+                </div>
+            </div>
+            <div class="analysis">
+                <div class="chart">
+                    <h2>Cash Flow Analysis</h2>
+                    <div class="chart-container">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
+                <div class="prefrences">
+                    <h2>Preferences</h2>
+                    <div class="mode">
+                        <p>Dark Mode</p>
+                        <label class="switch">
+                            <input type="checkbox" id="myToggle" checked aria-label="Dark mode">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <hr>
+                    <button><i class="ri-delete-bin-fill"></i> Reset All Data</button>
+                </div>
+                <div class="space"></div>
+                <div class="transication">
+                    <h2>All Transactions</h2>
+                    <div class="inputs">
+                        <input type="text" class="search-trans" aria-label="Search transactions"
+                            placeholder="Search Transactions">
+                        <select id="type" aria-label="Transaction type">
+                            <option value="all">All Types</option>
+                            <option value="income">Income Only</option>
+                            <option value="expense">Expenses Only</option>
+                        </select>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">DATE</th>
+                                <th scope="col">DESCRIPTION</th>
+                                <th scope="col">CATEGORY</th>
+                                <th scope="col">AMOUNT</th>
+                                <th scope="col">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody class="tbody">
+                            <tr>
+                                <td colspan="5" class="empty-state">No transactions yet. Add a transaction to get
+                                    started.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <hr>
+                </div>
+                <div class="space-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="transaction-box">
+
+        <div class="form-header">
+            <h2>Add Transaction</h2>
+            <button type="button" class="close-btn">&times;</button>
+        </div>
+
+        <form id="transaction-form">
+
+            <div class="form-group">
+                <label for="type">Type</label>
+                <select id="type">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" placeholder="e.g. Amazon, Salary, Coffee" required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+            </div>
+
+            <div class="form-group category-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="" disabled selected>
+                        Select a category
+                    </option>
+                    <option value="food">Food</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="transport">Transport</option>
+                    <option value="salary">Salary</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Add Transaction
+            </button>
+
+        </form>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
